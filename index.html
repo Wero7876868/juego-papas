@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>100 Papás Dijeron — Edición Táctil iPad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Orbitron:wght@700;900&family=Teko:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #020617;
+            --bg-card: #0f172a;
+            --bg-panel: #1e293b;
+            
+            --cyan-core: #22d3ee;
+            --cyan-glow: #06b6d4;
+            --cyan-dim: rgba(34, 211, 238, 0.1);
+            
+            --gold-core: #fbbf24;
+            --gold-glow: #f59e0b;
+            --gold-dim: rgba(251, 191, 36, 0.1);
+            
+            --red-core: #f43f5e;
+            --red-glow: #e11d48;
+            
+            --white: #f8fafc;
+            --text-muted: #94a3b8;
+            --tech-grid: #2e3d5c;
+            
+            --ease-out-back: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--white);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            user-select: none;
+            -webkit-user-select: none;
+            overflow-y: auto;
+            background-image: 
+                radial-gradient(at 50% -20%, rgba(30, 64, 175, 0.25) 0px, transparent 60%),
+                linear-gradient(rgba(46, 61, 92, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(46, 61, 92, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        h1 {
+            font-family: 'Teko', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            background: linear-gradient(to right, var(--white), #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 5px 0 15px 0;
+            text-align: center;
+        }
+
+        /* PANTALLA INICIAL */
+        #pantalla-inicio {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 75vh;
+            text-align: center;
+        }
+
+        .inicio-tarjeta {
+            background: var(--bg-card);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 2px solid var(--tech-grid);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+            max-width: 90%;
+        }
+
+        .super-titulo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #f1f5f9 20%, #475569);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .sub-titulo-inicio {
+            font-size: 14px;
+            margin-bottom: 40px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .btn-inicio {
+            background: linear-gradient(135deg, var(--dorado), #fb8500);
+            color: #000;
+            font-size: 22px;
+            font-weight: 800;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 30px rgba(251, 133, 0, 0.5);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* INTERFAZ DE JUEGO */
+        #interfaz-juego {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            padding-bottom: 120px; /* Espacio para botones táctiles fijos */
+        }
+        #interfaz-juego.mostrar {
+            display: block;
+        }
+
+        /* MARCADORES SELECCIONABLES CON UN TOQUE */
+        .contenedor-equipos {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            gap: 20px;
+        }
+
+        .tarjeta-equipo {
+            background-color: var(--bg-card);
+            border: 2px solid #1e293b;
+            border-radius: 16px;
+            padding: 15px 10px;
+            flex: 1;
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tarjeta-equipo.activo-azul {
+            border-color: var(--cyan-core);
+            box-shadow: 0 0 25px var(--cyan-dim);
+            transform: scale(1.02);
+        }
+        .tarjeta-equipo.activo-azul::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--cyan-core);
+        }
+
+        .tarjeta-equipo.activo-dorado {
+            border-color: var(--gold-core);
+            box-shadow: 0 0 25px var(--gold-dim);
+            transform: scale(1.02);
+        }
+        .tarjeta-equipo.activo-dorado::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--gold-core);
+        }
+
+        .tarjeta-equipo h2 {
+            margin: 0;
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: #94a3b8;
+        }
+
+        .puntos-equipo {
+            font-family: 'Orbitron', monospace;
+            font-size: 45px;
+            font-weight: 900;
+        }
+
+        .contenedor-strikes {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .strike {
+            font-size: 28px;
+            font-weight: 900;
+            color: #101726;
+        }
+
+        .strike.activo {
+            color: var(--red-core);
+            text-shadow: 0 0 10px var(--red-core);
+        }
+
+        .marcador-ronda {
+            text-align: center;
+            background: rgba(251, 191, 36, 0.05);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            border: 1px solid #1e3a8a;
+            font-weight: 700;
+        }
+
+        .marcador-ronda span {
+            color: var(--gold-core);
+            font-weight: 900;
+            font-size: 28px;
+            font-family: 'Orbitron', monospace;
+            margin-left: 10px;
+        }
+
+        .pregunta-seccion {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .num-ronda {
+            color: var(--cyan-core);
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+        }
+
+        .pregunta-texto {
+            background-color: var(--bg-card);
+            padding: 18px 25px;
+            border-radius: 14px;
+            font-size: 18px;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* TABLERO */
+        .tablero {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .linea-tablero {
+            background: linear-gradient(90deg, #090e1a, #1a2642);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            font-size: 18px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .texto-resp { color: var(--cyan-core); text-transform: uppercase; }
+        .puntos-resp { background: #04070f; padding: 5px 15px; border-radius: 6px; color: var(--gold-core); font-family: 'Orbitron', monospace; font-size: 22px; }
+
+        .bloqueado {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, var(--bg-panel), #111827);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--white); font-size: 24px; font-weight: 900; border-radius: 10px;
+            border: 2px solid var(--tech-grid);
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .revelando {
+            animation: revealCasilla 0.5s var(--ease-in-out) forwards;
+            pointer-events: none;
+        }
+        @keyframes revealCasilla {
+            0% { transform: rotateY(0deg); opacity: 1; }
+            100% { transform: rotateY(90deg); opacity: 0; visibility: hidden; }
+        }
+
+        .bloqueado span {
+            font-family: 'Teko', sans-serif;
+            font-size: 28px;
+            color: rgba(255,255,255,0.8);
+            border-bottom: 2px solid var(--cyan-glow);
+            width: 40px; text-align: center;
+        }
+
+        /* BOTONES DE CONTROL FIJOS TÁCTILES PARA EL IPAD */
+        .controles-ipad-fijos {
+            position: fixed;
+            bottom: 0; left: 0; width: 100%;
+            background: #090d16;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.7);
+            padding: 15px 20px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            z-index: 90;
+            border-top: 2px solid var(--tech-grid);
+        }
+
+        .btn-ipad {
+            padding: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            flex: 1;
+            text-align: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-ipad-error {
+            background: linear-gradient(135deg, var(--red-core), #b7094c);
+            color: white;
+            box-shadow: 0 4px 15px rgba(244, 63, 94, 0.3);
+            flex: 1.2; /* Más grande para tocarlo rápido */
+            font-size: 16px;
+        }
+
+        .btn-ipad-siguiente {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        /* PANTALLA DE ERROR */
+        .flash-x {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(5, 8, 17, 0.96);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 100; opacity: 0; visibility: hidden; transition: 0.2s;
+        }
+        .flash-x.mostrar { opacity: 1; visibility: visible; }
+        .x-visual { font-size: 280px; font-weight: 900; color: var(--red-core); text-shadow: 0 0 40px var(--red-core); line-height: 1; transform: scale(0.8); }
+
+    </style>
+</head>
+<body>
+
+    <h1>🏆 TORNEO DÍA DEL PADRE</h1>
+
+    <div id="pantalla-inicio">
+        <div class="inicio-tarjeta">
+            <div class="super-titulo">100<br>PAPÁS<br>DIJERON</div>
+            <p class="sub-titulo-inicio"></p>
+            <button class="btn-inicio" onclick="iniciarJuegoOcular()">Mostrar Tablero</button>
+        </div>
+    </div>
+
+    <div id="interfaz-juego">
+        
+        <div class="contenedor-equipos">
+            <div id="tarjeta-eq1" class="tarjeta-equipo activo-azul" onclick="cambiarEquipoActivo(1)">
+                <h2>EQUIPO AZUL</h2>
+                <div id="puntos-eq1" class="puntos-equipo">000</div>
+                <div class="contenedor-strikes" id="strikes-eq1">
+                    <span class="strike">X</span><span class="strike">X</span><span class="strike">X</span>
+                </div>
+            </div>
+
+            <div id="tarjeta-eq2" class="tarjeta-equipo" onclick="cambiarEquipoActivo(2)">
+                <h2>EQUIPO DORADO</h2>
+                <div id="puntos-eq2" class="puntos-equipo">000</div>
+                <div class="contenedor-strikes" id="strikes-eq2">
+                    <span class="strike">X</span><span class="strike">X</span><span class="strike">X</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="marcador-ronda">PUNTOS EN JUEGO: <span id="puntos-ronda-actual">0</span></div>
+
+        <div class="pregunta-seccion">
+            <div id="num-ronda" class="num-ronda">Ronda 1 de 19</div>
+            <div class="pregunta-texto" id="texto-pregunta">Cargando la ronda...</div>
+        </div>
+
+        <div class="tablero" id="contenedor-tablero"></div>
+
+        <div class="controles-ipad-fijos">
+            <button class="btn-ipad btn-ipad-error" onclick="ejecutarFalloStrike()">❌ MARCAR ERROR (X)</button>
+            <button class="btn-ipad btn-ipad-siguiente" onclick="finalizarRonda()">SUMAR Y SIGUIENTE RONDA ➡️</button>
+        </div>
+    </div>
+
+    <div id="pantalla-error" class="flash-x">
+        <div class="x-visual">X</div>
+        <p id="error-subtexto" style="font-size:20px; color:var(--red-core); font-weight:700; margin-top:15px;">¡RESPUESTA INCORRECTA!</p>
+    </div>
+
+    <script>
+        // --- CONTEXTO DE AUDIO SEGURO PARA IPAD ---
+        let audioCtx = null;
+
+        function inicializarAudioIpad() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function sonarCorrecto() {
+            if(!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); 
+            osc.frequency.setValueAtTime(880.00, audioCtx.currentTime + 0.1); 
+            gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.4);
+        }
+
+        function sonarError() {
+            if(!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(130.81, audioCtx.currentTime); 
+            osc.frequency.linearRampToValueAtTime(110.00, audioCtx.currentTime + 0.5);
+            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.5);
+        }
+
+        // --- BASE DE DATOS OFICIAL (19 RONDAS ADAPTADAS) ---
+        const bancoPreguntas = [
+            { q: "¿Qué es lo que un papá prohíbe terminantemente que le muevan en la casa?", respuestas: [{t:"El control remoto de la tele", p:45}, {t:"Su caja o estuche de herramientas", p:25}, {t:"Su teléfono", p:15}, {t:"Su sillón", p:10}, {t:"Las llaves", p:5}] },
+            { q: "Además de ver fútbol, ¿qué es lo que más le gusta hacer a un papá en domingo?", respuestas: [{t:"Tomar una siesta / Dormir por la tarde", p:40}, {t:"Preparar una carne asada", p:32}, {t:"Ir a comprar carnitas en la mañana", p:15}, {t:"Lavar o limpiar su automóvil", p:8}, {t:"Hacer alguna reparación pendiente", p:5}] },
+            { q: "¿Qué es lo primero que hace un papá cuando entra a una habitación donde no hay nadie?", respuestas: [{t:"Apagar la luz", p:55}, {t:"Apagar la televisión", p:22}, {t:"Cerrar una ventana que se quedó abierta", p:12}, {t:"Preguntar si hay alguien ahí", p:7}, {t:"Recoger cosas que dejaron tiradas", p:4}] },
+            { q: "Si un papá dice 'Yo lo arreglo', ¿con qué tres cosas soluciona cualquier problema de la casa?", respuestas: [{t:"Cinta de aislar o cinta gris", p:48}, {t:"Un pedazo de alambre", p:22}, {t:"Martillo", p:15}, {t:"Un desarmador o pinzas", p:10}, {t:"Pegamento instantáneo", p:5}] },
+            { q: "¿Qué materia o tarea es la que más trabajo le cuesta ayudar a resolver a papá?", respuestas: [{t:"Matemáticas", p:55}, {t:"Ética", p:20}, {t:"Saberes", p:8}, {t:"Inglés", p:5}] },
+            { q: "¿Qué pretexto usa un papá para no comprarle el juguete o videojuego caro que su hijo pide?", respuestas: [{t:"¿Tú crees que el dinero crece en los árboles?", p:45}, {t:"Para tu cumpleaños / En Navidad vemos", p:25}, {t:"Pregúntale primero a tu mamá", p:15}, {t:"Si sacas buenas calificaciones te lo compro", p:10}, {t:"Ahorita no traigo dinero", p:5}] },
+            { q: "Frases de lección: ¿Qué frase típica dice un papá cuando regaña a su hijo?", respuestas: [{t:"Mientras vivas bajo este techo...", p:42}, {t:"Cuando yo tenía tu edad no hacía eso", p:28}, {t:"A mí no me voltees a ver los ojos", p:15}, {t:"¡Te lo dije y no me hiciste caso!", p:10}, {t:"Me vas a sacar canas verdes", p:5}] },
+            { q: "¿Qué objeto lleva siempre un papá en las bolsas del pantalón, además de la cartera?", respuestas: [{t:"Un manojo grande de llaves", p:46}, {t:"El teléfono celular", p:24}, {t:"Monedas sueltas", p:15}, {t:"Cartera", p:10}, {t:"Una pequeña navaja de bolsillo", p:5}] },
+            { q: "¿Qué actividad es la preferida de papá para jugar con su hijo el fin de semana?", respuestas: [{t:"Jugar fútbol / Cascarita en el parque", p:44}, {t:"Echar las retas en los videojuegos", p:26}, {t:"Salir a andar en bicicleta o patines", p:16}, {t:"Ir al cine a ver películas de acción", p:9}, {t:"Jugar juegos de mesa", p:5}] },
+            { q: "¿Cómo te das cuenta de que un mensaje de WhatsApp te lo envió un papá?", respuestas: [{t:"Escribe todo en letras MAYÚSCULAS", p:38}, {t:"Responde casi todo con un 'Ok' o un '👍'", p:25}, {t:"Envía imágenes de saludo o frases motivacionales", p:18}, {t:"Escribe muy lento o con faltas de ortografía", p:14}, {t:"Manda un mensaje de voz muy corto", p:5}] },
+            { q: "¿De qué molestia física suele quejarse un papá cuando dice que ya siente el paso de los años?", respuestas: [{t:"Dolor en la espalda baja", p:44}, {t:"Dolor en las rodillas", p:26}, {t:"Que ya le cuesta ver de cerca sin lentes", p:15}, {t:"Cansancio o sueño después de comer", p:10}, {t:"Dolor en los pies al caminar mucho", p:5}] },
+            { q: "Si dejas que papá elija el menú para festejarlo, ¿qué es lo más seguro que pida?", respuestas: [{t:"Una carne asada en el patio", p:50}, {t:"Tacos de su puesto favorito", p:22}, {t:"Mariscos o un cóctel", p:15}, {t:"Un caldo caliente (menudo o pozole)", p:9}, {t:"Ir a comer a un restaurante de cortes", p:4}] },
+            { q: "¿Qué es lo primero que le revisa un papá al coche antes de llevar a los niños a la escuela?", respuestas: [{t:"Que traiga suficiente gasolina", p:48}, {t:"Que las llantas no estén bajas", p:26}, {t:"El nivel del agua y aceite", p:14}, {t:"Que los vidrios estén limpios", p:7}, {t:"Que sirva el aire acondicionado", p:5}] },
+            { q: "Menciona un regalo clásico del Día del Padre que los papás ya tienen repetido.", respuestas: [{t:"Una corbata", p:45}, {t:"Un paquete de calcetines", p:28}, {t:"Una loción o desodorante", p:14}, {t:"Una taza que dice 'El mejor papá'", p:9}, {t:"Un cinturón", p:4}] },
+            { q: "¿Qué descuido de los niños en la casa le molesta a un papá porque se gasta dinero?", respuestas: [{t:"Dejar las luces prendidas de los cuartos", p:48}, {t:"Dejar la puerta del refrigerador abierta", p:25}, {t:"Dejar la llave del agua goteando", p:16}, {t:"Dejar prendida la tele si nadie la ve", p:7}, {t:"Dejar cargadores conectados sin usar", p:4}] },
+            { q: "Menciona un 'superpoder' o habilidad que los niños le reconocen a un papá.", respuestas: [{t:"Quedarse dormido en segundos con la tele prendida", p:41}, {t:"Saber cómo reparar juguetes u objetos rotos", p:26}, {t:"Poder abrir frascos o botellas muy apretadas", p:18}, {t:"Encontrar cosas que nadie más veía", p:11}, {t:"Cargar cosas pesadas sin esfuerzo", p:4}] },
+            { q: "¿Qué situación le causa incomodidad a un papá cuando asiste a las juntas de la escuela?", respuestas: [{t:"Tener que sentarse en las bancas pequeñas de los niños", p:38}, {t:"Que la junta se extienda por varias horas", p:26}, {t:"No recordar exactamente el grupo o salón de su hijo", p:18}, {t:"Que comiencen a pedir cooperaciones económicas", p:12}, {t:"Llegar tarde por culpa del trabajo", p:6}] },
+            { q: "¿Qué frase le dice un papá a su hijo cuando le está enseñando a hacer algo por primera vez?", respuestas: [{t:"Fíjate bien cómo lo hago yo primero", p:44}, {t:"Ten paciencia, hazlo con cuidado", p:26}, {t:"Si vas a hacer las cosas, hazlas bien", p:15}, {t:"No tengas miedo de equivocarte", p:11}, {t:"A ver, déjame ayudarte un poco", p:4}] },
+            { q: "¿Qué momento de la escuela de sus hijos hace que un papá se sienta muy orgulloso?", respuestas: [{t:"Verlo salir en la escolta o ganar un diploma", p:48}, {t:"Verlo anotar un gol o ganar en un deporte", p:26}, {t:"Cuando la maestra le da un buen reporte en la junta", p:14}, {t:"Ver que saca puros dieces en la boleta", p:8}, {t:"Verlo participar en el festival del Día del Padre", p:4}] }
+        ];
+
+        // VARIABLES PRINCIPALES
+        let rondaActual = 0, puntosEquipo1 = 0, puntosEquipo2 = 0, puntosRondaAcumulados = 0;
+        let equipoActivo = 1, strikesEquipo1 = 0, strikesEquipo2 = 0, respuestasReveladas = [];
+        let faseDuelo = true, respuestasReveladasEnDuelo = 0, primerAciertoDueloIndex = -1, equipoPrimerAciertoDuelo = 0;
+        let faseRoboDePuntos = false, equipoOriginalDeLaRonda = 0;
+
+        function iniciarJuegoOcular() {
+            inicializarAudioIpad(); // Activa el audio de forma segura para iOS/iPadOS
+            document.getElementById('pantalla-inicio').style.display = 'none';
+            document.getElementById('interfaz-juego').classList.add('mostrar');
+            cargarRonda(0);
+        }
+
+        function cargarRonda(indice) {
+            rondaActual = indice; puntosRondaAcumulados = 0; strikesEquipo1 = 0; strikesEquipo2 = 0;
+            faseDuelo = true; respuestasReveladasEnDuelo = 0; primerAciertoDueloIndex = -1; equipoPrimerAciertoDuelo = 0;
+            faseRoboDePuntos = false; equipoOriginalDeLaRonda = 0;
+            respuestasReveladas = new Array(bancoPreguntas[rondaActual].respuestas.length).fill(false);
+            
+            document.getElementById('num-ronda').innerText = `Ronda ${rondaActual + 1} de 19`;
+            document.getElementById('texto-pregunta').innerText = bancoPreguntas[rondaActual].q;
+            document.getElementById('puntos-ronda-actual').innerText = "0";
+
+            cambiarEquipoActivo(1); 
+            actualizarInterfazStrikes();
+            renderizarTablero();
+        }
+
+        function renderizarTablero() {
+            const contenedor = document.getElementById('contenedor-tablero');
+            contenedor.innerHTML = "";
+            bancoPreguntas[rondaActual].respuestas.forEach((resp, i) => {
+                const linea = document.createElement('div');
+                linea.className = 'linea-tablero';
+                linea.innerHTML = `<span class="texto-resp">${i+1}. ${resp.t}</span> <span class="puntos-resp">${resp.p}</span>`;
+                
+                if (!respuestasReveladas[i]) {
+                    const bloqueador = document.createElement('div');
+                    bloqueador.className = 'bloqueado';
+                    bloqueador.innerHTML = `<span>${i + 1}</span>`;
+                    bloqueador.onclick = () => destaparCasilla(bloqueador, i);
+                    linea.appendChild(bloqueador);
+                }
+                contenedor.appendChild(linea);
+            });
+        }
+
+        function destaparCasilla(elementoTapa, index) {
+            if (respuestasReveladas[index]) return;
+
+            sonarCorrecto(); // Sonido táctil
+
+            elementoTapa.classList.add('revelando');
+            elementoTapa.addEventListener('animationend', () => { elementoTapa.style.visibility = 'hidden'; }, {once: true});
+
+            respuestasReveladas[index] = true;
+            puntosRondaAcumulados += bancoPreguntas[rondaActual].respuestas[index].p;
+            document.getElementById('puntos-ronda-actual').innerText = puntosRondaAcumulados;
+
+            if (faseDuelo) {
+                respuestasReveladasEnDuelo++;
+                if (respuestasReveladasEnDuelo === 1) {
+                    if (index === 0) {
+                        alert(`¡RESPUESTA NÚMERO 1! El control de la ronda es del Equipo Seleccionado.`);
+                        faseDuelo = false;
+                    } else {
+                        primerAciertoDueloIndex = index;
+                        equipoPrimerAciertoDuelo = equipoActivo;
+                        alert(`Acierto, pero no es la #1. ¡Toca el otro recuadro de equipo para darle la réplica al rival antes de destapar!`);
+                    }
+                } else if (respuestasReveladasEnDuelo === 2) {
+                    if (index < primerAciertoDueloIndex) {
+                        alert(`¡Opción más alta! Este equipo se queda con el control del tablero.`);
+                    } else {
+                        alert(`Opción más baja. El control regresa al equipo que acertó primero.`);
+                        cambiarEquipoActivo(equipoPrimerAciertoDuelo);
+                    }
+                    faseDuelo = false;
+                }
+                return;
+            }
+
+            if (faseRoboDePuntos) {
+                alert(`¡Robo de puntos EXITOSO! Te llevas el acumulado.`);
+            }
+        }
+
+        function ejecutarFalloStrike() {
+            sonarError(); 
+
+            const pantallaError = document.getElementById('pantalla-error');
+            const subtexto = document.getElementById('error-subtexto');
+            
+            if (faseRoboDePuntos) subtexto.innerText = "¡ROBO FALLIDO! PUNTOS AL EQUIPO ORIGINAL";
+            else subtexto.innerText = "¡RESPUESTA INCORRECTA!";
+
+            pantallaError.classList.add('mostrar');
+            setTimeout(() => { pantallaError.classList.remove('mostrar'); }, 1300);
+
+            if (faseDuelo) {
+                respuestasReveladasEnDuelo++;
+                if (respuestasReveladasEnDuelo === 1) {
+                    let rival = equipoActivo === 1 ? 2 : 1;
+                    alert(`Fallo en duelo. Turno de réplica para el rival (Toca el recuadro del otro equipo).`);
+                    primerAciertoDueloIndex = 99;
+                    equipoPrimerAciertoDuelo = rival; 
+                    cambiarEquipoActivo(rival);
+                } else {
+                    alert(`Duelo terminado. El control se asigna al equipo que no falló al inicio.`);
+                    cambiarEquipoActivo(equipoPrimerAciertoDuelo === 0 ? 1 : equipoPrimerAciertoDuelo);
+                    faseDuelo = false;
+                }
+                return;
+            }
+
+            if (faseRoboDePuntos) {
+                alert(`¡Robo fallado! Puntos de la ronda regresan al Equipo ${equipoOriginalDeLaRonda === 1 ? 'Azul' : 'Dorado'}.`);
+                cambiarEquipoActivo(equipoOriginalDeLaRonda);
+                faseRoboDePuntos = false;
+                return;
+            }
+
+            if (equipoActivo === 1) {
+                strikesEquipo1++;
+                if (strikesEquipo1 === 3) {
+                    alert("¡Azul sumó 3 X! El Equipo Dorado tiene 1 oportunidad de ROBAR PUNTOS.");
+                    equipoOriginalDeLaRonda = 1; faseRoboDePuntos = true; cambiarEquipoActivo(2);
+                }
+            } else {
+                strikesEquipo2++;
+                if (strikesEquipo2 === 3) {
+                    alert("¡Dorado sumó 3 X! El Equipo Azul tiene 1 oportunidad de ROBAR PUNTOS.");
+                    equipoOriginalDeLaRonda = 2; faseRoboDePuntos = true; cambiarEquipoActivo(1);
+                }
+            }
+            actualizarInterfazStrikes();
+        }
+
+        function cambiarEquipoActivo(num) {
+            equipoActivo = num;
+            document.getElementById('tarjeta-eq1').className = 'tarjeta-equipo' + (num === 1 ? ' activo-azul' : '');
+            document.getElementById('tarjeta-eq2').className = 'tarjeta-equipo' + (num === 2 ? ' activo-dorado' : '');
+        }
+
+        function actualizarInterfazStrikes() {
+            const s1 = document.getElementById('strikes-eq1').children;
+            for(let i=0; i<3; i++) { s1[i].className = i < strikesEquipo1 ? 'strike activo' : 'strike'; }
+
+            const s2 = document.getElementById('strikes-eq2').children;
+            for(let i=0; i<3; i++) { s2[i].className = i < strikesEquipo2 ? 'strike activo' : 'strike'; }
+        }
+
+        function finalizarRonda() {
+            if (equipoActivo === 1) {
+                puntosEquipo1 += puntosRondaAcumulados;
+                document.getElementById('puntos-eq1').innerText = String(puntosEquipo1).padStart(3, '0');
+            } else {
+                puntosEquipo2 += puntosRondaAcumulados;
+                document.getElementById('puntos-eq2').innerText = String(puntosEquipo2).padStart(3, '0');
+            }
+
+            if (rondaActual + 1 < bancoPreguntas.length) {
+                cargarRonda(rondaActual + 1);
+            } else {
+                let ganador = puntosEquipo1 > puntosEquipo2 ? "EQUIPO AZUL" : "EQUIPO DORADO";
+                if(puntosEquipo1 === puntosEquipo2) ganador = "¡EMPATE!";
+                alert(`¡FIN DEL CONCURSO!\n\nMarcador Final:\nAzul: ${puntosEquipo1} pts\nDorado: ${puntosEquipo2} pts\n\n🏆 ¡Felicidades a todos los papás!`);
+            }
+        }
+    </script>
+</body>
+</html>
